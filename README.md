@@ -6,6 +6,16 @@ Custom mainline-Linux + Buildroot setup for the **Lctech Pi F1C200s** (Allwinner
 F1C200S / suniv, ARM926EJ-S / ARMv5TE soft-float, 64 MiB DDR, 480×272 LCD) used as
 a CarPlay / Android-Auto receiver.
 
+> **Status (2026-12-25):** this repo is being replaced.
+> - The kernels now live as commits in [mbt28/linux](https://github.com/mbt28/linux)
+>   (`sunxi-7.4`: F1C200s, F133-B and T113 on Linux 7.4), and U-Boot in
+>   [mbt28/u-boot](https://github.com/mbt28/u-boot). See the docs there.
+> - The F1C200s image is built by LEHU-OS since 2026-12-20. FastCarPlay is
+>   retired; the head unit app is LEHU.
+> - This branch stays as the last tagged 6.6 state. `dev` has the later 6.18
+>   work. Images for the F133-B and T113 boards are still built from local
+>   branches of this repo, not published, until LEHU-OS builds them.
+
 This repo is **patch-only**: it does **not** vendor the Linux kernel or Buildroot
 trees. It ships the scripts, patches, configs and docs that fetch those from
 upstream and apply our customizations. Two hardware H.264 decoders are supported
@@ -23,10 +33,9 @@ and selectable at boot:
 
 | branch | kernel | state |
 |---|---|---|
-| `main` | 6.6.143 | **stable**: every commit hardware-validated; cedrus default, BOTH decoders working; releases are tagged here |
-| `dev` | 6.6.143 | integration — day-to-day work; CI builds a flashable image per push |
-| `feature/*` | — | short-lived experiment branches off `dev`, merged back via PR |
-| `kernel-7.1` | 7.1.2 | parallel 7.1 track, same fixes; open: freezes under decode — a 7.1-specific regression (main is freeze-free with identical patches); clone with `-b kernel-7.1` |
+| `main` | 6.6.143 | last tagged state, hardware-validated; cedrus default, both decoders working |
+| `dev` | 6.18.42 | the later F1C200s work, with everything of `kernel-6.6` and `kernel-6.18` |
+| `kernel-7.1` | 7.1.2 | parked: freezes under decode, a regression of 7.1 |
 
 Workflow, CI details and release steps: `docs/development.md`. Every push to
 `dev`/`main` gets a CI-built `sdcard.img` (Actions → run → Artifacts); `v*`
